@@ -1,4 +1,3 @@
-"""Comparaison de trois complexes sur quatre points et trois rayons."""
 from itertools import combinations
 from pathlib import Path
 
@@ -14,7 +13,7 @@ TOL = 1e-9
 
 
 def candidates(P):
-    """Centres possibles du plus petit disque contenant P."""
+   
     yield from P
     for p, q in combinations(P, 2):
         yield (p + q) / 2
@@ -25,7 +24,7 @@ def candidates(P):
 
 
 def alpha_candidates(X, P):
-    """Candidats pour le point le plus proche dans l'intersection de Voronoï."""
+
     p = P[0]
     A = 2 * (X-p)
     b = np.sum(X*X, axis=1)-p@p
@@ -57,7 +56,7 @@ def belongs(X, s, kind, r):
 
 
 def complex_of(X, kind, r):
-    """0-, 1- et 2-simplexes (suffisants pour beta_0 et beta_1)."""
+   
     return [[s for s in combinations(range(len(X)), k+1)
              if belongs(X, s, kind, r)] for k in range(3)]
 
@@ -71,7 +70,7 @@ def boundary(low, high):
 
 
 def rank2(M):
-    """Rang sur le corps F_2 par élimination de Gauss."""
+    
     M = M.copy()
     r = 0
     for j in range(M.shape[1]):
